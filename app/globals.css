@@ -945,6 +945,14 @@ footer .btn:last-child {
     font-size: 14px;
   }
 }
+@media (max-width: 360px) {
+  footer .actions {
+    gap: 8px;
+  }
+  footer .btn.primary {
+    padding-inline: 10px;
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

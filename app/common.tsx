@@ -58,7 +58,7 @@ export function Header({ project = false }: { project?: boolean }) {
     </header>
   );
 }
-export const email = 'wutq@shu.edu.cn';
+export const email = 'wutianqiangc@163.com';
 export function Footer() {
   const [copied, change] = useState(false);
   return (
