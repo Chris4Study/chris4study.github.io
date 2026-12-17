@@ -1,7 +1,5 @@
 # 吴添强 · AI Agent Developer
 
-**[MacBook 使用指南](./MACBOOK.md)** · 首次配置、从 Windows 迁移、修改网站、推送发布与排错
-
 Next.js App Router、React、TypeScript、Motion、Lucide，使用原生 CSS 和 SVG。页面预渲染到 out，所有字体均采用系统字体，渲染与交互不需要联网或模型密钥。
 
 ## GitHub Pages 自动发布
@@ -49,5 +47,5 @@ pnpm run preview
 - app/replays.json 只收录 SC2sys 的 data/processed 下 A、B、C、D 四局统计表中的共同采样帧，每帧按玩家 1、2 排列，每位玩家的数组依次为矿物、瓦斯、活跃工人数、事件序号。共 461 个采样帧。字段定义来自 knowledge/notes.jsonl 与 docs/fields.md。没有收录玩家昵称或回放原文件。
 - SC2 的三版草稿与回归结果取自 results/intent_regression/acceptance_final.jsonl。15 题是每版的意图回归，115 项 pytest 是正式简历中的阶段记录。页面在浏览器内读取数据、组合示例问题与答案，不在线加载模型。
 - Argo 为按项目笔记设计的预设教学情境，包含即时计算的 softmax 小实验。未调用真实 QQ、知识库、记忆服务或第三方 API。
-- public/resume.pdf 为公开版，不含手机号、出生年月和照片，使用与网站一致的联系邮箱。模板为 tools/resume.html。原始项目图在 public/diagrams，项目封面在 public 中，未使用的原稿和生成提示词仅保留在本地。
-- 可选维护脚本需要本地可解析的 playwright 和 Chrome。运行 `node tools/pdf.cjs` 更新简历后重新构建。启动预览后运行 `node tools/verify.cjs` 执行六种宽度的浏览器检查，截图写入 tmp。
+- public/resume.pdf 为公开版，不含手机号、出生年月和照片，使用与网站一致的联系邮箱。可编辑模板只在本地维护，不提交到公开仓库。原始项目图在 public/diagrams，项目封面在 public 中，未使用的原稿和生成提示词仅保留在本地。
+- 可选的浏览器检查需要本地可解析的 Playwright 和 Chrome。启动预览后运行 `node tools/verify.cjs` 执行六种宽度的浏览器检查，截图写入 tmp。

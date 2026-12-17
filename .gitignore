@@ -14,3 +14,8 @@ next-env.d.ts
 .DS_Store
 .vscode/
 .idea/
+
+# Local-only portfolio maintenance inputs
+/MACBOOK.md
+/tools/resume.html
+/tools/pdf.cjs
