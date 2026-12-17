@@ -1,5 +1,7 @@
 # 吴添强 · AI Agent Developer
 
+**[MacBook 使用指南](./MACBOOK.md)** · 首次配置、从 Windows 迁移、修改网站、推送发布与排错
+
 Next.js App Router、React、TypeScript、Motion、Lucide，使用原生 CSS 和 SVG。页面预渲染到 out，所有字体均采用系统字体，渲染与交互不需要联网或模型密钥。
 
 ## GitHub Pages 自动发布
