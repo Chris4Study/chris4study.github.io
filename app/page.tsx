@@ -1,6 +1,5 @@
 'use client';
 import { Header, Footer, Tags, projects, type Key } from './common';
-import { useRef } from 'react';
 import {
   ArrowDown,
   ArrowRight,
@@ -22,14 +21,12 @@ import {
   Sigma,
   Award,
   CalendarDays,
-  Expand,
-  X,
 } from 'lucide-react';
 const achievements = [
   ['1 / 33', '本科专业排名', GraduationCap],
   ['3.71 / 4.0', '本科 GPA', BookOpen],
-  ['全国二等奖', '蓝桥杯软件类', Trophy],
-  ['1 次', '上海市奖学金', Medal],
+  ['2026 年', '上海市优秀毕业生', Trophy],
+  ['2025 年度', '上海市奖学金', Medal],
 ] as const;
 const awards = [
   [
@@ -104,7 +101,6 @@ function Project({ id }: { id: Key }) {
   );
 }
 function Portrait() {
-  const viewer = useRef<HTMLDialogElement>(null);
   return (
     <div className="portrait">
       <svg className="orbit" viewBox="0 0 500 400" aria-hidden="true">
@@ -117,15 +113,16 @@ function Portrait() {
         <circle cx="125" cy="75" r="5" fill="#8ebaff" />
         <circle cx="357" cy="341" r="4" fill="#487fff" />
       </svg>
-      <button className="portraitButton" aria-label="查看吴添强的完整照片" onClick={() => viewer.current?.showModal()}>
-        <img src="/portrait.jpg" alt="吴添强手持书本站在校园中" fetchPriority="high" width="1280" height="1920" />
-        <Expand aria-hidden="true" size={18} />
-      </button>
-      <dialog className="portraitViewer" ref={viewer} aria-label="吴添强的个人照片"
-        onClick={(e) => { if (e.target === e.currentTarget) e.currentTarget.close(); }}>
-        <img src="/portrait.jpg" alt="吴添强手持书本站在校园中" width="1280" height="1920" />
-        <button aria-label="关闭照片" onClick={() => viewer.current?.close()}><X size={20} /></button>
-      </dialog>
+      <div className="portraitFrame">
+        <img
+          src="/portrait.jpg"
+          alt="吴添强手持书本站在校园中"
+          fetchPriority="high"
+          draggable={false}
+          width="1280"
+          height="1920"
+        />
+      </div>
     </div>
   );
 }
@@ -146,7 +143,7 @@ export default function Home() {
               </h1>
               <div className="role">AI Agent Developer</div>
               <p>
-                本科专业第一，获推免资格，现为上海大学人工智能硕士生。
+                本科专业排名 1/33，推免至上海大学，现为人工智能方向硕士研究生。
                 <br className="wide" />
                 专注于智能体工作流、知识检索与大语言模型应用开发。
               </p>
@@ -188,52 +185,59 @@ export default function Home() {
           </div>
         </section>
         <section id="experience" className="tinted">
-          <div className="wrap block">
-            <Title cn="个人经历" en="Experience" />
-            <div className="timeline">
-              <div>
-                <span>
-                  <GraduationCap />
-                  2026.09 – 2029.06
-                </span>
+          <div className="wrap block experience-groups">
+            <section id="education">
+              <Title cn="教育经历" en="Education" />
+              <div className="timeline">
                 <div>
-                  <h3>上海大学</h3>
-                  <em>人工智能 · 硕士研究生</em>
-                  <p>推荐免试入学，关注大语言模型在专业问答与个性化学习中的应用。</p>
+                  <span>
+                    <GraduationCap />
+                    2026.09 – 2029.06
+                  </span>
+                  <div>
+                    <h3>上海大学</h3>
+                    <em>人工智能 · 硕士研究生</em>
+                    <p>推荐免试入学，关注 Agent 应用开发，尤其是工作流编排、工具调用与知识检索。</p>
+                  </div>
+                </div>
+                <div>
+                  <span>
+                    <GraduationCap />
+                    2022.10 – 2026.06
+                  </span>
+                  <div>
+                    <h3>上海海事大学</h3>
+                    <em>理学院 · 信息与计算科学 · 本科</em>
+                    <p>专业排名 1 / 33，GPA 3.71 / 4.0，CET-6 508 分。获评上海市优秀毕业生。</p>
+                    <p className="student">
+                      <Users size={18} />
+                      本科期间担任班长、团支部书记，负责师生沟通、班级事务与主题团日活动。
+                    </p>
+                  </div>
                 </div>
               </div>
-              <div>
-                <span>
-                  <BriefcaseBusiness />
-                  2025.11 – 2026.01
-                </span>
+            </section>
+            <section id="internship">
+              <Title cn="实习经历" en="Internship" />
+              <div className="timeline">
                 <div>
-                  <h3>上海成电福智科技有限公司</h3>
-                  <em>数据与产品助理实习生</em>
-                  <p>
-                    在房屋安全管理系统项目中独立向客户汇报 2
-                    次，确认需求、制作原型，参与评审与开发协作。参与清洗导入 5,000 余条数据，绘制 3,000
-                    余个 GIS 图斑。
-                  </p>
-                  <p>调研社区矫正系统，梳理业务流程和功能缺口，绘制泳道图并撰写产品需求文档。</p>
+                  <span>
+                    <BriefcaseBusiness />
+                    2025.11 – 2026.01
+                  </span>
+                  <div>
+                    <h3>上海成电福智科技有限公司</h3>
+                    <em>数据与产品助理实习生</em>
+                    <p>
+                      在房屋安全管理系统项目中独立向客户汇报 2
+                      次，确认需求、制作原型，参与评审与开发协作。参与清洗导入 5,000 余条数据，绘制 3,000
+                      余个 GIS 图斑。
+                    </p>
+                    <p>调研社区矫正系统，梳理业务流程和功能缺口，绘制泳道图并撰写产品需求文档。</p>
+                  </div>
                 </div>
               </div>
-              <div>
-                <span>
-                  <GraduationCap />
-                  2022.10 – 2026.06
-                </span>
-                <div>
-                  <h3>上海海事大学</h3>
-                  <em>理学院 · 信息与计算科学 · 本科</em>
-                  <p>专业排名 1 / 33，GPA 3.71 / 4.0，CET-6 508 分。获评上海市优秀毕业生。</p>
-                  <p className="student">
-                    <Users size={18} />
-                    本科期间担任班长、团支部书记，负责师生沟通、班级事务与主题团日活动。
-                  </p>
-                </div>
-              </div>
-            </div>
+            </section>
           </div>
         </section>
         <section id="awards" className="wrap block">

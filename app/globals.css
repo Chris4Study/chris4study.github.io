@@ -307,7 +307,7 @@ nav a[aria-current]:after {
   top: -12.5%;
   pointer-events: none;
 }
-.portraitButton {
+.portraitFrame {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -318,57 +318,14 @@ nav a[aria-current]:after {
   border: 6px solid white;
   border-radius: 50%;
   box-shadow: 0 16px 44px #30569224, 0 0 0 1px #d3e4fb;
-  cursor: zoom-in;
 }
-.portraitButton img {
+.portraitFrame img {
   display: block;
   width: 116%;
   margin-left: -8%;
   height: 100%;
   object-fit: cover;
   object-position: 50% 29%;
-}
-.portraitButton svg, .portraitViewer button {
-  position: absolute;
-  box-sizing: content-box;
-  padding: 9px;
-  border-radius: 50%;
-  background: #142443ac;
-  color: white;
-}
-.portraitButton svg {
-  left: 50%;
-  bottom: 7%;
-  transform: translateX(-50%);
-  opacity: 0;
-  transition: opacity .2s;
-}
-.portraitButton:hover svg, .portraitButton:focus-visible svg {
-  opacity: 1;
-}
-.portraitViewer {
-  margin: auto;
-  border: none;
-  border-radius: 16px;
-  padding: 0;
-  background: transparent;
-}
-.portraitViewer::backdrop {
-  background: #091326bc;
-  backdrop-filter: blur(5px);
-}
-.portraitViewer img {
-  display: block;
-  width: min(90vw, 60dvh, 720px);
-  height: auto;
-}
-.portraitViewer button {
-  top: 12px;
-  right: 12px;
-  display: grid;
-}
-html:has(.portraitViewer[open]) {
-  overflow: hidden;
 }
 .stats {
   position: relative;
@@ -542,6 +499,10 @@ html:has(.portraitViewer[open]) {
 }
 .tinted {
   background: #f7faff;
+}
+.experience-groups {
+  display: grid;
+  gap: clamp(32px, 5vw, 60px);
 }
 .timeline > div {
   display: grid;
@@ -832,7 +793,7 @@ footer .btn:last-child {
     right: auto;
     margin: 0 auto 25px;
   }
-  .portraitButton {
+  .portraitFrame {
     border-width: 4px;
   }
   .bio {

@@ -29,13 +29,14 @@ const base = 'http://127.0.0.1:' + (process.env.PORT || 4396);
       ]) {
         await open(url);
         if (id === 'home') {
-          const portrait = p.getByRole('button', { name: '查看吴添强的完整照片' });
-          const box = await portrait.boundingBox();
+          const frame = p.locator('.portraitFrame');
+          const portrait = frame.getByRole('img', { name: '吴添强手持书本站在校园中' });
+          const box = await frame.boundingBox();
           assert.ok(box && Math.abs(box.width - box.height) < 1, 'Portrait must be circular');
+          assert.equal(await p.locator('.portrait button, .portrait a, .portrait dialog').count(), 0);
+          assert.equal(await portrait.getAttribute('draggable'), 'false');
           await portrait.click();
-          assert.ok(await p.getByRole('dialog', { name: '吴添强的个人照片' }).isVisible());
-          await p.keyboard.press('Escape');
-          assert.equal(await p.getByRole('dialog').count(), 0);
+          assert.equal(await p.locator('.portrait dialog').count(), 0);
         }
         if ([1440, 390].includes(width)) await shot(id + width);
         const overflow = await p.evaluate(() => document.documentElement.scrollWidth - innerWidth);
