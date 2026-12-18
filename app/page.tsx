@@ -119,8 +119,8 @@ function Portrait() {
           alt="吴添强手持书本站在校园中"
           fetchPriority="high"
           draggable={false}
-          width="1280"
-          height="1920"
+          width="1024"
+          height="1536"
         />
       </div>
     </div>

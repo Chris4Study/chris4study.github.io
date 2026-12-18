@@ -18,7 +18,9 @@ import {
 } from 'lucide-react';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 
-export function Case({ id, children }: { id: Key; children: ReactNode }) {
+export function Case({
+  id, children, intro,
+}: { id: Key; children: ReactNode; intro?: ReactNode }) {
   const p = projects[id],
     other = id === 'sc2' ? 'argo' : 'sc2';
   return (
@@ -36,13 +38,15 @@ export function Case({ id, children }: { id: Key; children: ReactNode }) {
                 <small>
                   {p.en}　 /　 {p.time}
                 </small>
-                <h1>{p.name}</h1>
-                <p>
-                  {id === 'sc2'
-                    ? '复盘一局比赛时，我想直接问「这一帧双方差多少矿？」在这个课题组项目里，我把回放查询、指标解释和答案核验接进同一条问答流程。'
-                    : '换个会话，学习进度就丢了。为了解决这个问题，我基于 OpenClaw 开发了个人学习助手，让它记住卡点，先引导实验，再根据反馈继续讲解。'}
-                </p>
-                <Tags list={p.stack} />
+                {intro ?? (
+                  <>
+                    <h1>{p.name}</h1>
+                    <p>{id === 'argo'
+                      ? '换个会话，学习进度就丢了。为了解决这个问题，我基于 OpenClaw 开发了个人学习助手，让它记住卡点，先引导实验，再根据反馈继续讲解。'
+                      : p.desc}</p>
+                    <Tags list={p.stack} />
+                  </>
+                )}
               </div>
               <img src={'/' + id + '.webp'} alt="" />
             </div>
@@ -104,7 +108,7 @@ export function Tabs({
 export type Step = {
   label: string;
   question: string;
-  answer: string;
+  answer: ReactNode;
   process: string[][];
   detail?: ReactNode;
   extra?: ReactNode;
@@ -187,8 +191,8 @@ export function Demo({
       <div className="demoInner">
         <div className="row demoTitle">
           <div>
-            <h2>互动演示</h2>
-            <small>{name === 'Argo' ? '预设学习情境 · 模拟对话' : '真实回放数据 · 本地示例问答'}</small>
+            <h2>{name === 'Argo' ? '互动演示' : '回放问答'}</h2>
+            <small>{name === 'Argo' ? '预设学习情境 · 模拟对话' : '真实回放数据 · 预设对话'}</small>
           </div>
           <button
             className="btn"
