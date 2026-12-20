@@ -104,7 +104,7 @@ export function Footer() {
 }
 export const projects = {
   sc2: {
-    name: '星际争霸 II 回放问答系统',
+    name: '星际争霸 II 回放分析系统',
     en: 'SC2 REPLAY QA',
     time: '2026.10 – 2026.12',
     desc: '用自然语言查询比赛回放，追问另一位玩家的数据，并核对每个数字的来源。',
