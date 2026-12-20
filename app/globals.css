@@ -925,3 +925,17 @@ footer .btn:last-child {
     animation: none !important;
   }
 }
+/* Readability and surface refinements */
+:root { --muted: #43536b; --line: #dbe5f2; }
+body { font-size: 16px; }
+.bio p { font-size: clamp(16px, 1.2vw, 18px); }
+.stats small, .availability { color: #52627a; }
+.title span { color: #5b6e89; }
+.project, .skills a, .awards aside { box-shadow: 0 12px 32px rgba(23, 44, 82, 0.06); }
+.project:hover, .skills a:hover { box-shadow: 0 18px 42px rgba(23, 44, 82, 0.12); }
+.projectcopy { padding: 28px 30px 26px; }
+.projectcopy p { font-size: 16px; line-height: 1.75; }
+.skills p { font-size: 15px; }
+.primary { box-shadow: 0 8px 20px rgba(36, 95, 244, 0.18); }
+@media (max-width: 680px) { .projectcopy { padding: 20px; } .projectcopy p { font-size: 15px; } }
+@media (min-width: 1000px) { .bio p { max-width: 600px; } }
