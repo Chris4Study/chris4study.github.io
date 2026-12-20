@@ -318,7 +318,7 @@ function Models() {
 function Intro() {
   return (
     <>
-      <h1>星际争霸 II 回放分析 Agent</h1>
+      <h1>星际争霸 II 回放分析系统</h1>
       <p>复盘比赛时，直接问「双方差多少矿？」就能查到答案和出处。在这个课题组项目中，我用 LangGraph 管理追问，用 LangChain 串联回放查询、指标检索和回答生成。</p>
       <Tags list={['LangGraph', 'LangChain', 'RAG', 'Qwen3', 'LoRA']} />
       <div className="actions">
